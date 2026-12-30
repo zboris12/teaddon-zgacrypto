@@ -149,6 +149,7 @@ var MainWindow;
 var TablacusControl = function(){};
 /** @type {Window} */
 TablacusControl.prototype.Window;
+TablacusControl.prototype.Close = function(){};
 /**
  * @constructor
  * @extends {Element}
@@ -160,10 +161,22 @@ AddonElement.prototype.IsFileSystem;
 /**
  * @typedef
  * {{
+ *    ready: (function(): void|undefined),
+ *    step: (function(): void|undefined),
+ *    close: (function(): void|undefined),
+ * }}
+ */
+var DialogFunctions;
+/**
+ * @typedef
+ * {{
  *    MainWindow: Window,
  *    Modal: boolean,
  *    width: number,
  *    height: number,
+ *    hdSize: (number|undefined),
+ *    showResult: (boolean|undefined),
+ *    dlgFunctions: (DialogFunctions|undefined),
  * }}
  */
 var DialogOptions;
