@@ -3,8 +3,8 @@
  * @return {boolean}
  */
 ZgaCrypto.initCryptoEnv = function(forgepath){
-	if(!window.URL.prototype){
-		// alert("Fix URL for node-forge.");
+	if(!window.URL || !window.URL.prototype){
+		// MessageBox("Fix URL for node-forge.");
 		var oldURL = window.URL; //{"createObjectURL","revokeObjectURL"}
 		/**
 		 * @constructor
@@ -38,7 +38,7 @@ ZgaCrypto.initCryptoEnv = function(forgepath){
 		}
 	}
 	if(!window.forge){
-		// alert("Load forge.");
+		// MessageBox("Load forge.");
 		if(!forgepath){
 			forgepath = ZgaCrypto.getAttribute("forgepath") || fso.BuildPath(ZgaCrypto.SRCDIR, "forge.min.js");
 		}
@@ -48,14 +48,14 @@ ZgaCrypto.initCryptoEnv = function(forgepath){
 			/** @type {number} */
 			var hret = api.URLDownloadToFile(null, forgeurl, forgepath);
 			if(hret != 0){
-				alert(forgeurl + "\n" + api.sprintf(100, GetText("Failed to download %s."), "forge.min.js") + "\n" + GetText("Please download it by yourself and save it to") + "\n" + forgepath);
+				MessageBox(forgeurl + "\n" + api.sprintf(100, GetText("Failed to download %s."), "forge.min.js") + "\n" + GetText("Please download it by yourself and save it to") + "\n" + forgepath);
 				return false;
 			}
 		}
 		if(fso.FileExists(forgepath)){
 			importScript(forgepath);
 		}else{
-			alert(api.sprintf(100, GetText("Failed to load %s."), "forge.min.js") + "\n" + GetText("Please make sure it has been saved to") + "\n" + forgepath);
+			MessageBox(api.sprintf(100, GetText("Failed to load %s."), "forge.min.js") + "\n" + GetText("Please make sure it has been saved to") + "\n" + forgepath);
 			return false;
 		}
 	}
@@ -118,7 +118,7 @@ ZgaCrypto.loadDefaultSecrets = function(forcheck){
 	}
 
 	/** @type {string} */
-	var str = atob(ret);
+	var str = forge.util.decode64(ret);
 	/** @const {number} */
 	const _rkeySize = 9;
 	/** @type {string} */
@@ -139,7 +139,7 @@ ZgaCrypto.saveDefaultSecrets = function(str){
 			var rndkey = forge.random.getBytesSync(9);
 			/** @type {Uint8Array} */
 			var u8enc = ZgaCrypto.encryptLocal(str, rndkey);
-			xmlitms[0].setAttribute("secrets", btoa(rndkey + u8enc.toRaw()));
+			xmlitms[0].setAttribute("secrets", forge.util.encode64(rndkey + u8enc.toRaw()));
 			RunEvent1("ConfigChanged", "Addons");
 		}
 	}
@@ -344,7 +344,7 @@ ZgaCrypto.cryptData = function(_encflg, _in, _pwd, _algo){
  * @return {string} // a base64 encoded string
  */
 ZgaCrypto.aesEncString = function(_in, _pwd, _algo){
-	return btoa(ZgaCrypto.cryptData(true, forge.util.encodeUtf8(_in), _pwd, _algo));
+	return forge.util.encode64(ZgaCrypto.cryptData(true, forge.util.encodeUtf8(_in), _pwd, _algo));
 };
 /**
  * @param {string} _in // a base64 encoded string
@@ -353,7 +353,7 @@ ZgaCrypto.aesEncString = function(_in, _pwd, _algo){
  * @return {string} // an standard JavaScript string
  */
 ZgaCrypto.aesDecString = function(_in, _pwd, _algo){
-	return forge.util.decodeUtf8(ZgaCrypto.cryptData(false, atob(_in), _pwd, _algo));
+	return forge.util.decodeUtf8(ZgaCrypto.cryptData(false, forge.util.decode64(_in), _pwd, _algo));
 };
 
 /**
@@ -745,7 +745,7 @@ ZgaCrypto.askSecrets = function(_func, _hasDefault, _pwdTyp, _hasKey){
 			if(_hasDefault && doc.getElementById("chkDefault").checked){
 				cpk._default = 1;
 			}else if(_pwdTyp == 2 && doc.getElementById("Password").value != doc.getElementById("Password2").value){
-				alert("Password is not same.");
+				MessageBox("Password is not same.");
 				return;
 			}else{
 				if(_pwdTyp && doc.getElementById("Password").value){
@@ -810,7 +810,7 @@ ZgaCrypto.getSelectedFiles = function(Ctrl, pt){
 		i++;
 	}
 	if(fiarr.length == 0){
-		alert(GetText("No files selected."));
+		MessageBox(GetText("No files selected."));
 		return null;
 	}else{
 		return fiarr;

@@ -67,7 +67,8 @@ binutil.js
 crypto.js
 !test.js
 +addon.js
--script.js
+-props.js
+-sync.js
 EOF
 msg="$(npx google-closure-compiler ${GCCOPT} ${GCCEXT} ${jss} ${OUTF} 2>&1)"
 RET=$?
@@ -128,9 +129,14 @@ then
 	done <<EOF2
 !askpwd.html
 !progressbar.html
+client_common.js
+client_progressbar.js
 options.html
 config.xml
+props.js
+options.js
 script.js
+sync.js
 lang/ja.xml
 EOF2
 

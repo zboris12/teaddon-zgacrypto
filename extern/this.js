@@ -1,5 +1,5 @@
 /** @type {?} */
-Addons.ZgaCrypto;
+Sync.ZgaCrypto;
 /** @interface */
 function IBinFile(){
 	/**

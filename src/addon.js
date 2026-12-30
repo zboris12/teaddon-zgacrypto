@@ -49,7 +49,7 @@ function initAddon(aid, item, algos){
 	}
 }
 
-Addons.ZgaCrypto = {
+Sync.ZgaCrypto = {
 	"BinReader": ZgaCrypto.BinReader,
 	"BinWriter": ZgaCrypto.BinWriter,
 	"writeTempFile": ZgaCrypto.writeTempFile,

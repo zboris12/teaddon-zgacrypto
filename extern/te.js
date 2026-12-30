@@ -16,7 +16,7 @@ te.Data.Installed;
 
 /** @type {number} */
 window.Addon;
-var Addons = {};
+var Sync = {};
 /** @type {Array<Function>} */
 var ExtraMenuCommand = [];
 
@@ -245,3 +245,12 @@ var SetTabContents = function(idx, nm, html){};
  * @return {TablacusControl}
  */
 var ShowDialog = function(fn, opt){};
+/**
+ * @param {string} msg
+ */
+var MessageBox = function(msg){};
+/**
+ * @param {string} path
+ * @return {Promise<string>}
+ */
+var ReadTextFile = function(path){};

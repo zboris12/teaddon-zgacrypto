@@ -35,7 +35,7 @@ window.test = function(_typ){
 		/** @type {ZgaCrypto.BinWriter} */
 		var wtr = new ZgaCrypto.BinWriter(fpath);
 		/** @type {string} */
-		var raw = atob(b64dat);
+		var raw = forge.util.decode64(b64dat);
 		/** @type {number} */
 		var i = 0;
 		while(i < raw.length){
@@ -205,7 +205,7 @@ window.test = function(_typ){
 			if(ostr != dstr){
 				throw new Error("Assert failed to encrypt and decrypt for local.");
 			}
-			alert("Test local encryption and decryption OK. "+ostr.length+":"+u8enc.length);
+			MessageBox("Test local encryption and decryption OK. "+ostr.length+":"+u8enc.length);
 
 			/** @type {CryptoSecrets} */
 			var tscs = ZgaCrypto.deriveSecrets("abcd,1234");
@@ -218,7 +218,7 @@ window.test = function(_typ){
 					throw new Error("Assert failed to encrypt and decrypt for " + ZgaCrypto.ALGORITHMS[a_algo]);
 				}
 			}
-			alert("Test encryption and decryption OK.");
+			MessageBox("Test encryption and decryption OK.");
 
 			/** @const {!Object<string, Array<string>>} */
 			var testsdat = {
@@ -245,7 +245,7 @@ window.test = function(_typ){
 				}
 			});
 
-			alert("Test read and write OK.");
+			MessageBox("Test read and write OK.");
 
 			/** @type {TestRun} */
 			var trun = new TestRun(wkfdr);
@@ -289,7 +289,7 @@ window.test = function(_typ){
 		}
 
 	}catch(ex){
-		alert(ex.stack);
+		MessageBox(ex.stack);
 	}
 }
 
